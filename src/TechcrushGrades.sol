@@ -50,5 +50,17 @@ contract TechcrushGrades is TechcrushActors {
         // interactions
         // take the stuent 2 eth
     }
-    
+    function recordStudentScores(address _student, uint256 _score)public 
+    { studentFiles[_student].score = _score; if (_score > 65) 
+    { studentFiles[_student].hasPassed = true; } else 
+    { studentFiles[_student].hasPassed = false; 
+    }   
+    function recordStudentScores(address _student, uint256 _score) public {
+    if (!studentFiles[_student].studentCreated) {
+        revert StudentNotFound(); // adjust to match your custom error name
+    }
+
+    studentFiles[_student].score = _score;
+    studentFiles[_student].hasPassed = _score > 65;
+}
 }
